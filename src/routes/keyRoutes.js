@@ -5,7 +5,8 @@ import {
     rotationCountController,
     revokeStatusController,
     revokeKeyController,
-    restoreKeyController
+    restoreKeyController,
+    getUserKeyWeb
 } from "../controller/keyController.js";
 
 import authenticateUser from "../middleware/authMiddleware.js";
@@ -29,5 +30,8 @@ keyRouter.put("/restore-key", authenticateUser, restoreKeyController);
 
 // fetch wrapped key
 keyRouter.get("/:user_id", authenticateUser, getUserKey);
+
+keyRouter.get("/web/:user_id", authenticateUser, getUserKeyWeb);
+
 
 export default keyRouter;

@@ -66,6 +66,43 @@ const result = await pool.query(
     }
 }
 
+// fetch wrapped key
+export async function getUserKeyWeb(req, res) {
+    try {
+        const { user_id } = req.params;
+const result = await pool.query(
+    `SELECT encrypted_key, kek_salt, rotation_count, is_revoked, created_at
+     FROM "UserKey"
+     WHERE user_id = $1`,
+    [user_id]
+);
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({
+                error: "User key not found"
+            });
+        }
+
+        const keyData = result.rows[0];
+
+    
+
+        res.json({
+            user_id,
+            encrypted_key: keyData.encrypted_key,
+            kek_salt: keyData.kek_salt,
+          //  rotation_count: keyData.rotation_count,
+           // created_at: keyData.created_at
+        });
+
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({
+            error: "Failed to fetch user key"
+        });
+    }
+}
+
 // fetch rotation count for a user
 export async function rotationCountController(req, res) {
     try {
